@@ -339,6 +339,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -434,29 +435,28 @@ window.baseDomain = "https://comphy-lab.org/VE-DropImpact-ContactLine";
                     </a>
                 </div>
                 
-                <h1
-                id="default-elastic.params">default-elastic.params</h1>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode ini"><code class="sourceCode ini"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Purely elastic drop impact with a time-switched contact line</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (relaxation frozen: lambda = 1e30)</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">MAXlevel </span><span class="ot">=</span><span class="st"> </span><span class="dv">9</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="dt">Ldomain </span><span class="ot">=</span><span class="st"> </span><span class="fl">4.0</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="dt">tmax </span><span class="ot">=</span><span class="st"> </span><span class="fl">4.0</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="dt">We </span><span class="ot">=</span><span class="st"> </span><span class="fl">5.0</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="dt">Ohs </span><span class="ot">=</span><span class="st"> 1e-2</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="dt">Oha </span><span class="ot">=</span><span class="st"> 1e-4</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="dt">De </span><span class="ot">=</span><span class="st"> 1.0          # ignored when purelyElastic = 1</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="dt">Ec </span><span class="ot">=</span><span class="st"> </span><span class="fl">1.0</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="dt">Bo </span><span class="ot">=</span><span class="st"> </span><span class="fl">1.0</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="dt">purelyElastic </span><span class="ot">=</span><span class="st"> 1   # neo-Hookean / Oldroyd-B with no stress relaxation</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="dt">thetaInit </span><span class="ot">=</span><span class="st"> </span><span class="fl">160.0</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="dt">thetaE </span><span class="ot">=</span><span class="st"> </span><span class="fl">60.0</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="dt">ttheta </span><span class="ot">=</span><span class="st"> </span><span class="fl">1.0</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="dt">thetaRate </span><span class="ot">=</span><span class="st"> </span><span class="fl">100.0</span></span></code></pre></div></div>
+                <h1 id="default-elastic.params">default-elastic.params</h1>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Purely elastic drop impact with a time-switched contact line</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># (relaxation frozen: lambda = 1e30)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">MAXlevel </span><span class="ot">=</span><span class="st"> </span><span class="dv">9</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">Ldomain </span><span class="ot">=</span><span class="st"> </span><span class="fl">4.0</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">tmax </span><span class="ot">=</span><span class="st"> </span><span class="fl">4.0</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">We </span><span class="ot">=</span><span class="st"> </span><span class="fl">5.0</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">Ohs </span><span class="ot">=</span><span class="st"> 1e-2</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">Oha </span><span class="ot">=</span><span class="st"> 1e-4</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">De </span><span class="ot">=</span><span class="st"> 1.0          # ignored when purelyElastic = 1</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">Ec </span><span class="ot">=</span><span class="st"> </span><span class="fl">1.0</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">Bo </span><span class="ot">=</span><span class="st"> </span><span class="fl">1.0</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">purelyElastic </span><span class="ot">=</span><span class="st"> 1   # neo-Hookean / Oldroyd-B with no stress relaxation</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">thetaInit </span><span class="ot">=</span><span class="st"> </span><span class="fl">160.0</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">thetaE </span><span class="ot">=</span><span class="st"> </span><span class="fl">60.0</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">ttheta </span><span class="ot">=</span><span class="st"> </span><span class="fl">1.0</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">thetaRate </span><span class="ot">=</span><span class="st"> </span><span class="fl">100.0</span></span></code></pre></div></div>
+
             </div>
         </main>
 

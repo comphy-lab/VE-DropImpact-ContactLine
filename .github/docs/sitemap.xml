@@ -31,6 +31,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://comphy-lab.org/VE-DropImpact-ContactLine/postProcess/render_one.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://comphy-lab.org/VE-DropImpact-ContactLine/runParameterSweep.sh.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -41,12 +46,27 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://comphy-lab.org/VE-DropImpact-ContactLine/runSnellius_figure2_De025.sbatch.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/VE-DropImpact-ContactLine/runSnellius_figure2_De025_packed.sbatch.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://comphy-lab.org/VE-DropImpact-ContactLine/simulationCases/dropImpactVE.c.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://comphy-lab.org/VE-DropImpact-ContactLine/src-local/case-params.h.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/VE-DropImpact-ContactLine/src-local/contact-fixed.h.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

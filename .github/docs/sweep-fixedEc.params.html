@@ -339,6 +339,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -435,37 +436,37 @@ window.baseDomain = "https://comphy-lab.org/VE-DropImpact-ContactLine";
                 </div>
                 
                 <h1 id="sweep-fixedec.params">sweep-fixedEc.params</h1>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode ini"><code class="sourceCode ini"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Parameter sweep: the We-De regime map at FIXED Ohs and FIXED Ec.</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Here the elasto-capillary number Ec = G*R0/gamma is held constant while</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># We and De are swept. The polymer Ohnesorge number Oh_p = Ec*De then</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># varies with De (equivalently the solvent fraction beta drifts), which</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># isolates the role of the relaxation time at a fixed elastic modulus.</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">#     Ec = Ec (constant)                 (De = 0  -&gt;  Newtonian, Ec = 0)</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="dt">MODE </span><span class="ot">=</span><span class="st"> fixedEc</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># sweep axes (Cartesian product; We is the outer loop)</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="dt">SWEEP_WE </span><span class="ot">=</span><span class="st"> 15 20 30 40 50 60</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="dt">SWEEP_DE </span><span class="ot">=</span><span class="st"> 0.0 0.03 0.075 0.158 0.326 0.43</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># fixed rheology</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="dt">Ohs </span><span class="ot">=</span><span class="st"> 0.003        # solvent (water) Ohnesorge number</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="dt">Ec </span><span class="ot">=</span><span class="st"> 0.1           # elasto-capillary number (fixed)</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># fixed numerics / forcing</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="dt">MAXlevel </span><span class="ot">=</span><span class="st"> </span><span class="dv">10</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="dt">Ldomain </span><span class="ot">=</span><span class="st"> </span><span class="fl">8.0</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="dt">tmax </span><span class="ot">=</span><span class="st"> </span><span class="fl">20.0</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="dt">Bo </span><span class="ot">=</span><span class="st"> </span><span class="fl">1.0</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co"># contact-line switching (paper protocol: ramp 160 -&gt; 60 over t in [8,9])</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="dt">thetaInit </span><span class="ot">=</span><span class="st"> </span><span class="fl">160.0</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="dt">thetaE </span><span class="ot">=</span><span class="st"> </span><span class="fl">60.0</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="dt">ttheta </span><span class="ot">=</span><span class="st"> </span><span class="fl">8.0</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="dt">thetaRate </span><span class="ot">=</span><span class="st"> </span><span class="fl">100.0</span></span></code></pre></div></div>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Parameter sweep: the We-De regime map at FIXED Ohs and FIXED Ec.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">#</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Here the elasto-capillary number Ec = G*R0/gamma is held constant while</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># We and De are swept. The polymer Ohnesorge number Oh_p = Ec*De then</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># varies with De (equivalently the solvent fraction beta drifts), which</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># isolates the role of the relaxation time at a fixed elastic modulus.</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">#</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">#     Ec = Ec (constant)                 (De = 0  -&gt;  Newtonian, Ec = 0)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">MODE </span><span class="ot">=</span><span class="st"> fixedEc</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># sweep axes (Cartesian product; We is the outer loop)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">SWEEP_WE </span><span class="ot">=</span><span class="st"> 15 20 30 40 50 60</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">SWEEP_DE </span><span class="ot">=</span><span class="st"> 0.0 0.03 0.075 0.158 0.326 0.43</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># fixed rheology</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">Ohs </span><span class="ot">=</span><span class="st"> 0.003        # solvent (water) Ohnesorge number</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">Ec </span><span class="ot">=</span><span class="st"> 0.1           # elasto-capillary number (fixed)</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># fixed numerics / forcing</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">MAXlevel </span><span class="ot">=</span><span class="st"> </span><span class="dv">10</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">Ldomain </span><span class="ot">=</span><span class="st"> </span><span class="fl">8.0</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">tmax </span><span class="ot">=</span><span class="st"> </span><span class="fl">20.0</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">Bo </span><span class="ot">=</span><span class="st"> </span><span class="fl">1.0</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># contact-line switching (paper protocol: ramp 160 -&gt; 60 over t in [8,9])</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">thetaInit </span><span class="ot">=</span><span class="st"> </span><span class="fl">160.0</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">thetaE </span><span class="ot">=</span><span class="st"> </span><span class="fl">60.0</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">ttheta </span><span class="ot">=</span><span class="st"> </span><span class="fl">8.0</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">thetaRate </span><span class="ot">=</span><span class="st"> </span><span class="fl">100.0</span></span></code></pre></div></div>
+
             </div>
         </main>
 

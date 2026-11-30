@@ -339,6 +339,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -428,117 +429,97 @@ window.baseDomain = "https://comphy-lab.org/VE-DropImpact-ContactLine";
                                 
                                 
                 
-                <h1
-                id="ve-dropimpact-contactline">VE-DropImpact-ContactLine</h1>
-                <p><em>Axisymmetric viscoelastic and purely elastic drop
-                impact on a solid substrate with a time-switched contact
-                line, built on <a href="http://basilisk.fr">Basilisk
-                C</a>.</em></p>
-                <h2 id="overview">Overview</h2>
-                <p>A drop of a viscoelastic (or purely elastic) liquid
-                impacts a solid wall. The wall starts
-                <strong>non-wetting</strong>, so the drop impacts and
-                recoils; after a brief hold the imposed contact angle is
-                <strong>switched</strong> down to a wetting equilibrium
-                value, so the drop deposits and spreads. This
-                combines:</p>
-                <ul>
-                <li>the <strong>log-conformation viscoelastic
-                formulation</strong> from <a
-                href="https://github.com/comphy-lab/MultiRheoFlow">comphy-lab/MultiRheoFlow</a>,
-                which unifies the elastic and viscoelastic regimes in a
-                single solver, and</li>
-                <li>the <strong>drop-impact geometry and dynamic contact
-                line</strong> from the CoMPhy elastocapillary
-                Worthington-jet drop-bounce study.</li>
-                </ul>
-                <p>Developed at the <a
-                href="https://comphy-lab.org/">Computational Multiphase
-                Physics (CoMPhy) Lab</a>, Durham University.</p>
-                <h2 id="associated-publication">Associated
-                publication</h2>
-                <p>This repository is the simulation code
-                accompanying:</p>
-                <blockquote>
-                <p>U. Sen, V. Sanjay, K. Zinelis, O. K. Matar, M.
-                Jalaal, D. Lohse, <em>Transient dynamics of
-                elastocapillary Worthington jets</em> (in preparation,
-                2026).</p>
-                </blockquote>
-                <p>A DOI / preprint link will be added here upon
-                publication.</p>
-                <p>The contact-line switching protocol, the axisymmetric
-                domain (size <code>8 R0</code>, axis on the bottom
-                boundary, substrate on the left), the Oldroyd-B
-                constitutive model, and the dimensionless groups
-                (<code>We</code>, <code>Ohs</code>, <code>De</code>,
-                <code>Ec</code>, <code>Bo</code>) follow the Methods of
-                that paper.</p>
-                <h2 id="physics">Physics</h2>
-                <p>The polymer stress uses the log-conformation method,
-                kept robust at high elasticity. A single relaxation time
-                <code>lambda</code> spans the regimes:</p>
-                <table>
-                <colgroup>
-                <col style="width: 33%" />
-                <col style="width: 33%" />
-                <col style="width: 33%" />
-                </colgroup>
-                <thead>
-                <tr>
-                <th>Regime</th>
-                <th>Setting</th>
-                <th><code>lambda</code></th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                <td>Viscoelastic (Oldroyd-B)</td>
-                <td><code>purelyElastic = 0</code>, finite
-                <code>De</code></td>
-                <td><code>De*sqrt(We)</code></td>
-                </tr>
-                <tr>
-                <td>Purely elastic (neo-Hookean)</td>
-                <td><code>purelyElastic = 1</code></td>
-                <td><code>1e30</code> (relaxation frozen)</td>
-                </tr>
-                <tr>
-                <td>Newtonian (air phase)</td>
-                <td>—</td>
-                <td><code>0</code> (guarded, no division)</td>
-                </tr>
-                </tbody>
-                </table>
-                <p>Dimensionless mapping: viscosities
-                <code>mu = Oh/sqrt(We)</code>, polymer modulus
-                <code>G1 = Ec/We</code>, relaxation
-                <code>lambda1 = De*sqrt(We)</code>, surface tension
-                <code>sigma = 1/We</code>, gravity
-                <code>G.x = -Bo/(2 We)</code>.</p>
-                <h3 id="time-switched-contact-line">Time-switched
-                contact line</h3>
-                <p>The substrate is the left boundary (the bottom
-                boundary is the symmetry axis). The contact angle is
-                imposed through height functions and switched in
-                time:</p>
-                <div class="code-block-container"><pre><code>theta0(t) = thetaInit,                                   t &lt;= ttheta
+                <h1 id="ve-dropimpact-contactline">VE-DropImpact-ContactLine</h1>
+<p><em>Axisymmetric viscoelastic and purely elastic drop impact on a
+solid substrate with a time-switched contact line, built on <a href="http://basilisk.fr" rel="noopener noreferrer">Basilisk C</a>.</em></p>
+<h2 id="overview">Overview</h2>
+<p>A drop of a viscoelastic (or purely elastic) liquid impacts a solid
+wall. The wall starts <strong>non-wetting</strong>, so the drop impacts
+and recoils; after a brief hold the imposed contact angle is
+<strong>switched</strong> down to a wetting equilibrium value, so the
+drop deposits and spreads. This combines:</p>
+<ul>
+<li>the <strong>log-conformation viscoelastic formulation</strong> from
+<a href="https://github.com/comphy-lab/MultiRheoFlow" rel="noopener noreferrer">comphy-lab/MultiRheoFlow</a>,
+which unifies the elastic and viscoelastic regimes in a single solver,
+and</li>
+<li>the <strong>drop-impact geometry and dynamic contact line</strong>
+from the CoMPhy elastocapillary Worthington-jet drop-bounce study.</li>
+</ul>
+<p>Developed at the <a href="https://comphy-lab.org/" rel="noopener noreferrer">Computational
+Multiphase Physics (CoMPhy) Lab</a>, Durham University.</p>
+<h2 id="associated-publication">Associated publication</h2>
+<p>This repository is the simulation code accompanying:</p>
+<blockquote>
+<p>U. Sen, V. Sanjay, K. Zinelis, O. K. Matar, M. Jalaal, D. Lohse,
+<em>Transient dynamics of elastocapillary Worthington jets</em> (in
+preparation, 2026).</p>
+</blockquote>
+<p>A DOI / preprint link will be added here upon publication.</p>
+<p>The contact-line switching protocol, the axisymmetric domain (size
+<code>8 R0</code>, axis on the bottom boundary, substrate on the left),
+the Oldroyd-B constitutive model, and the dimensionless groups
+(<code>We</code>, <code>Ohs</code>, <code>De</code>, <code>Ec</code>,
+<code>Bo</code>) follow the Methods of that paper.</p>
+<h2 id="physics">Physics</h2>
+<p>The polymer stress uses the log-conformation method, kept robust at
+high elasticity. A single relaxation time <code>lambda</code> spans the
+regimes:</p>
+<table>
+<colgroup>
+<col style="width:33%">
+<col style="width:33%">
+<col style="width:33%">
+</colgroup>
+<thead>
+<tr>
+<th>Regime</th>
+<th>Setting</th>
+<th><code>lambda</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Viscoelastic (Oldroyd-B)</td>
+<td><code>purelyElastic = 0</code>, finite <code>De</code></td>
+<td><code>De*sqrt(We)</code></td>
+</tr>
+<tr>
+<td>Purely elastic (neo-Hookean)</td>
+<td><code>purelyElastic = 1</code></td>
+<td><code>1e30</code> (relaxation frozen)</td>
+</tr>
+<tr>
+<td>Newtonian (air phase)</td>
+<td>—</td>
+<td><code>0</code> (guarded, no division)</td>
+</tr>
+</tbody>
+</table>
+<p>Dimensionless mapping: viscosities <code>mu = Oh/sqrt(We)</code>,
+polymer modulus <code>G1 = Ec/We</code>, relaxation
+<code>lambda1 = De*sqrt(We)</code>, surface tension
+<code>sigma = 1/We</code>, gravity <code>G.x = -Bo/(2 We)</code>.</p>
+<h3 id="time-switched-contact-line">Time-switched contact line</h3>
+<p>The substrate is the left boundary (the bottom boundary is the
+symmetry axis). The contact angle is imposed through height functions
+and switched in time:</p>
+<div class="code-block-container"><pre><code>theta0(t) = thetaInit,                                   t &lt;= ttheta
 theta0(t) = max(thetaE, thetaInit - thetaRate*(t-ttheta)), t &gt;  ttheta</code></pre></div>
-                <p>With the defaults (<code>thetaInit = 160</code>,
-                <code>thetaE = 60</code>, <code>ttheta = 1</code>,
-                <code>thetaRate = 100</code>) the angle is held at 160
-                deg, then ramps to 60 deg over one time unit starting at
-                <code>t = 1</code>.</p>
-                <h2 id="requirements">Requirements</h2>
-                <ul>
-                <li><a href="http://basilisk.fr/src/INSTALL">Basilisk
-                C</a> (<code>qcc</code> on <code>PATH</code>).</li>
-                <li>A C compiler and <code>make</code>;
-                <code>gnuplot</code>/<code>ffmpeg</code>/<code>python3</code>
-                for post-processing.</li>
-                </ul>
-                <h2 id="quick-start">Quick start</h2>
-                <div class="code-block-container"><pre><code># default viscoelastic run
+<p>With the defaults (<code>thetaInit = 160</code>,
+<code>thetaE = 60</code>, <code>ttheta = 1</code>,
+<code>thetaRate = 100</code>) the angle is held at 160 deg, then ramps
+to 60 deg over one time unit starting at <code>t = 1</code>.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><a href="http://basilisk.fr/src/INSTALL" rel="noopener noreferrer">Basilisk C</a>
+(<code>qcc</code> on <code>PATH</code>).</li>
+<li>A C compiler and <code>make</code>;
+<code>gnuplot</code>/<code>ffmpeg</code>/<code>python3</code> for
+post-processing.</li>
+</ul>
+<h2 id="quick-start">Quick start</h2>
+<div class="code-block-container"><pre><code># default viscoelastic run
 bash runSimulation.sh
 
 # purely elastic run
@@ -546,43 +527,37 @@ bash runSimulation.sh --input default-elastic.params
 
 # custom case / params
 bash runSimulation.sh --case simulationCases/dropImpactVE.c --input my.params</code></pre></div>
-                <p>Or compile directly:</p>
-                <div class="code-block-container"><pre><code>qcc -O2 -Wall -disable-dimensions -I$PWD/src-local \
+<p>Or compile directly:</p>
+<div class="code-block-container"><pre><code>qcc -O2 -Wall -disable-dimensions -I$PWD/src-local \
   simulationCases/dropImpactVE.c -o dropImpactVE -lm
 ./dropImpactVE default-VE.params</code></pre></div>
-                <p>Snapshots are written to <code>intermediate/</code>,
-                a restart dump to <code>restart</code>, and a
-                <code>i dt t ke theta0</code> log to
-                <code>logAxi-scalar.dat</code>.</p>
-                <h2 id="parameter-sweeps-we-de-regime-map">Parameter
-                sweeps (We-De regime map)</h2>
-                <p><code>runParameterSweep.sh</code> reproduces the
-                experimental <code>We</code>-<code>De</code> regime map
-                by sweeping over a grid of Weber and Deborah numbers.
-                Two physically distinct sweeps are provided:</p>
-                <ul>
-                <li><code>sweep-fixedBeta.params</code> – <strong>fixed
-                <code>Ohs</code> and fixed <code>beta</code></strong>
-                (solvent fraction). The total Ohnesorge number
-                <code>Oh = Ohs/beta</code> is held constant and the
-                elasto-capillary number is derived per case from the
-                Oldroyd-B relation
-                <code>Oh_p = Ec*De = Ohs*(1-beta)/beta</code>, i.e.
-                <code>Ec = Ohs*(1-beta)/(beta*De)</code> (fixed polymer
-                concentration, varying De).</li>
-                <li><code>sweep-fixedEc.params</code> – <strong>fixed
-                <code>Ohs</code> and fixed <code>Ec</code></strong>. The
-                elastic modulus is held constant while <code>We</code>
-                and <code>De</code> vary (so <code>beta</code> drifts),
-                isolating the role of the relaxation time.</li>
-                </ul>
-                <p>In both, <code>De = 0</code> is the Newtonian
-                baseline (<code>Ec = 0</code>). The contact-line switch
-                is set to the paper protocol
-                (<code>thetaInit = 160</code>, <code>thetaE = 60</code>,
-                <code>ttheta = 8</code>,
-                <code>thetaRate = 100</code>).</p>
-                <div class="code-block-container"><pre><code># preview the generated cases without running
+<p>Snapshots are written to <code>intermediate/</code>, a restart dump
+to <code>restart</code>, and a <code>i dt t ke theta0</code> log to
+<code>logAxi-scalar.dat</code>.</p>
+<h2 id="parameter-sweeps-we-de-regime-map">Parameter sweeps (We-De
+regime map)</h2>
+<p><code>runParameterSweep.sh</code> reproduces the experimental
+<code>We</code>-<code>De</code> regime map by sweeping over a grid of
+Weber and Deborah numbers. Two physically distinct sweeps are
+provided:</p>
+<ul>
+<li><code>sweep-fixedBeta.params</code> – <strong>fixed <code>Ohs</code>
+and fixed <code>beta</code></strong> (solvent fraction). The total
+Ohnesorge number <code>Oh = Ohs/beta</code> is held constant and the
+elasto-capillary number is derived per case from the Oldroyd-B relation
+<code>Oh_p = Ec*De = Ohs*(1-beta)/beta</code>, i.e.
+<code>Ec = Ohs*(1-beta)/(beta*De)</code> (fixed polymer concentration,
+varying De).</li>
+<li><code>sweep-fixedEc.params</code> – <strong>fixed <code>Ohs</code>
+and fixed <code>Ec</code></strong>. The elastic modulus is held constant
+while <code>We</code> and <code>De</code> vary (so <code>beta</code>
+drifts), isolating the role of the relaxation time.</li>
+</ul>
+<p>In both, <code>De = 0</code> is the Newtonian baseline
+(<code>Ec = 0</code>). The contact-line switch is set to the paper
+protocol (<code>thetaInit = 160</code>, <code>thetaE = 60</code>,
+<code>ttheta = 8</code>, <code>thetaRate = 100</code>).</p>
+<div class="code-block-container"><pre><code># preview the generated cases without running
 bash runParameterSweep.sh --config sweep-fixedBeta.params --dry-run
 
 # run the full fixed-beta sweep (compiles once, runs each case in its
@@ -591,94 +566,94 @@ bash runParameterSweep.sh --config sweep-fixedBeta.params
 
 # run a subset (e.g. cases 7-12) -- handy for HPC array jobs
 bash runParameterSweep.sh --config sweep-fixedEc.params --start 7 --end 12</code></pre></div>
-                <p>Each case is written to
-                <code>simulationCases/dropImpactVE/&lt;CaseNo&gt;/case.params</code>
-                and consumed by the same <code>case-params.h</code>
-                parser as a single run.</p>
-                <h2 id="parameters">Parameters</h2>
-                <table>
-                <thead>
-                <tr>
-                <th>Key</th>
-                <th>Meaning</th>
-                <th>Default</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                <td><code>MAXlevel</code></td>
-                <td>max adaptive refinement level</td>
-                <td>9</td>
-                </tr>
-                <tr>
-                <td><code>Ldomain</code> / <code>L0</code></td>
-                <td>domain size</td>
-                <td>4.0</td>
-                </tr>
-                <tr>
-                <td><code>tmax</code></td>
-                <td>end time</td>
-                <td>4.0</td>
-                </tr>
-                <tr>
-                <td><code>We</code></td>
-                <td>Weber number</td>
-                <td>5.0</td>
-                </tr>
-                <tr>
-                <td><code>Ohs</code></td>
-                <td>solvent Ohnesorge number</td>
-                <td>1e-2</td>
-                </tr>
-                <tr>
-                <td><code>Oha</code></td>
-                <td>air Ohnesorge number</td>
-                <td>1e-4</td>
-                </tr>
-                <tr>
-                <td><code>De</code></td>
-                <td>Deborah number</td>
-                <td>1.0</td>
-                </tr>
-                <tr>
-                <td><code>Ec</code></td>
-                <td>elasto-capillary number</td>
-                <td>1.0</td>
-                </tr>
-                <tr>
-                <td><code>Bo</code></td>
-                <td>Bond number (gravity)</td>
-                <td>1.0</td>
-                </tr>
-                <tr>
-                <td><code>purelyElastic</code></td>
-                <td>0 = viscoelastic, 1 = purely elastic</td>
-                <td>0</td>
-                </tr>
-                <tr>
-                <td><code>thetaInit</code></td>
-                <td>initial (non-wetting) angle, deg</td>
-                <td>160</td>
-                </tr>
-                <tr>
-                <td><code>thetaE</code></td>
-                <td>final (wetting) angle, deg</td>
-                <td>60</td>
-                </tr>
-                <tr>
-                <td><code>ttheta</code></td>
-                <td>time the switch begins</td>
-                <td>1.0</td>
-                </tr>
-                <tr>
-                <td><code>thetaRate</code></td>
-                <td>switch ramp rate, deg/time</td>
-                <td>100</td>
-                </tr>
-                </tbody>
-                </table>
-                <h2 id="repository-structure">Repository structure</h2>
-                <div class="code-block-container"><pre><code>src-local/ - project-specific Basilisk headers
+<p>Each case is written to
+<code>simulationCases/dropImpactVE/&lt;CaseNo&gt;/case.params</code> and
+consumed by the same <code>case-params.h</code> parser as a single
+run.</p>
+<h2 id="parameters">Parameters</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MAXlevel</code></td>
+<td>max adaptive refinement level</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>Ldomain</code> / <code>L0</code></td>
+<td>domain size</td>
+<td>4.0</td>
+</tr>
+<tr>
+<td><code>tmax</code></td>
+<td>end time</td>
+<td>4.0</td>
+</tr>
+<tr>
+<td><code>We</code></td>
+<td>Weber number</td>
+<td>5.0</td>
+</tr>
+<tr>
+<td><code>Ohs</code></td>
+<td>solvent Ohnesorge number</td>
+<td>1e-2</td>
+</tr>
+<tr>
+<td><code>Oha</code></td>
+<td>air Ohnesorge number</td>
+<td>1e-4</td>
+</tr>
+<tr>
+<td><code>De</code></td>
+<td>Deborah number</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><code>Ec</code></td>
+<td>elasto-capillary number</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><code>Bo</code></td>
+<td>Bond number (gravity)</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><code>purelyElastic</code></td>
+<td>0 = viscoelastic, 1 = purely elastic</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>thetaInit</code></td>
+<td>initial (non-wetting) angle, deg</td>
+<td>160</td>
+</tr>
+<tr>
+<td><code>thetaE</code></td>
+<td>final (wetting) angle, deg</td>
+<td>60</td>
+</tr>
+<tr>
+<td><code>ttheta</code></td>
+<td>time the switch begins</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><code>thetaRate</code></td>
+<td>switch ramp rate, deg/time</td>
+<td>100</td>
+</tr>
+</tbody>
+</table>
+<h2 id="repository-structure">Repository structure</h2>
+<div class="code-block-container"><pre><code>src-local/ - project-specific Basilisk headers
 src-local/log-conform-viscoelastic-scalar-2D.h - log-conformation viscoelastic solver (2D/axi)
 src-local/two-phaseVE.h - two-phase VOF solver with per-phase elastic moduli
 src-local/case-params.h - key=value parameter-file parser
@@ -687,7 +662,9 @@ simulationCases/dropImpactVE.c - viscoelastic drop impact with switched contact 
 postProcess/ - post-processing utilities
 postProcess/getFacet2D.c - extract interface facets from a snapshot
 postProcess/getData-elastic-scalar2D.c - extract fields (velocity, stress) from a snapshot
-postProcess/VideoAxi.py - assemble axisymmetric videos
+postProcess/VideoAxi.py - parallel axisymmetric frame/video renderer
+postProcess/render_one.py - serial one-off renderer for the latest/specified snapshot
+postProcess/README.md - rendering commands and options
 runSimulation.sh - root runner for a single case (--case, --input)
 runParameterSweep.sh - root runner for We-De sweeps (--config, --start, --end, --dry-run)
 default-VE.params - default viscoelastic parameters
@@ -696,56 +673,44 @@ sweep-fixedBeta.params - We-De sweep at fixed Ohs and fixed beta (Ec derived)
 sweep-fixedEc.params - We-De sweep at fixed Ohs and fixed Ec
 AGENTS.md - developer/agent guidelines
 LICENSE - GNU GPLv3</code></pre></div>
-                <h2 id="acknowledgements">Acknowledgements</h2>
-                <p>Viscoelastic solver from <a
-                href="https://github.com/comphy-lab/MultiRheoFlow">MultiRheoFlow</a>
-                (CoMPhy Lab), itself an extension of <a
-                href="https://github.com/comphy-lab/Viscoelastic3D">ElastoFlow</a>.
-                Built on the <a href="http://basilisk.fr">Basilisk</a>
-                log-conformation framework.</p>
-                <h2 id="license">License</h2>
-                <p>GNU General Public License v3.0 — see <a
-                href="LICENSE">LICENSE</a>.</p>
-                <h2 id="generated-documentation">Generated
-                Documentation</h2>
-                <h3 id="root-directory">Root Directory</h3>
-                <ul>
-                <li><a
-                href="default-VE.params.html">default-VE.params</a></li>
-                <li><a
-                href="default-elastic.params.html">default-elastic.params</a></li>
-                <li><a
-                href="runParameterSweep.sh.html">runParameterSweep.sh</a></li>
-                <li><a
-                href="runSimulation.sh.html">runSimulation.sh</a></li>
-                <li><a
-                href="sweep-fixedBeta.params.html">sweep-fixedBeta.params</a></li>
-                <li><a
-                href="sweep-fixedEc.params.html">sweep-fixedEc.params</a></li>
-                </ul>
-                <h3 id="postprocess">postProcess</h3>
-                <ul>
-                <li><a
-                href="postProcess/VideoAxi.py.html">postProcess/VideoAxi.py</a></li>
-                <li><a
-                href="postProcess/getData-elastic-scalar2D.c.html">postProcess/getData-elastic-scalar2D.c</a></li>
-                <li><a
-                href="postProcess/getFacet2D.c.html">postProcess/getFacet2D.c</a></li>
-                </ul>
-                <h3 id="simulationcases">simulationCases</h3>
-                <ul>
-                <li><a
-                href="simulationCases/dropImpactVE.c.html">simulationCases/dropImpactVE.c</a></li>
-                </ul>
-                <h3 id="src-local">src-local</h3>
-                <ul>
-                <li><a
-                href="src-local/case-params.h.html">src-local/case-params.h</a></li>
-                <li><a
-                href="src-local/log-conform-viscoelastic-scalar-2D.h.html">src-local/log-conform-viscoelastic-scalar-2D.h</a></li>
-                <li><a
-                href="src-local/two-phaseVE.h.html">src-local/two-phaseVE.h</a></li>
-                </ul>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>Viscoelastic solver from <a href="https://github.com/comphy-lab/MultiRheoFlow" rel="noopener noreferrer">MultiRheoFlow</a>
+(CoMPhy Lab), itself an extension of <a href="https://github.com/comphy-lab/Viscoelastic3D" rel="noopener noreferrer">ElastoFlow</a>.
+Built on the <a href="http://basilisk.fr" rel="noopener noreferrer">Basilisk</a> log-conformation
+framework.</p>
+<h2 id="license">License</h2>
+<p>GNU General Public License v3.0 — see <a href="LICENSE" rel="noopener noreferrer">LICENSE</a>.</p>
+<h2 id="generated-documentation">Generated Documentation</h2>
+<h3 id="root-directory">Root Directory</h3>
+<ul>
+<li><a href="default-VE.params.html" rel="noopener noreferrer">default-VE.params</a></li>
+<li><a href="default-elastic.params.html" rel="noopener noreferrer">default-elastic.params</a></li>
+<li><a href="runParameterSweep.sh.html" rel="noopener noreferrer">runParameterSweep.sh</a></li>
+<li><a href="runSimulation.sh.html" rel="noopener noreferrer">runSimulation.sh</a></li>
+<li><a href="runSnellius_figure2_De025.sbatch.html" rel="noopener noreferrer">runSnellius_figure2_De025.sbatch</a></li>
+<li><a href="runSnellius_figure2_De025_packed.sbatch.html" rel="noopener noreferrer">runSnellius_figure2_De025_packed.sbatch</a></li>
+<li><a href="sweep-fixedBeta.params.html" rel="noopener noreferrer">sweep-fixedBeta.params</a></li>
+<li><a href="sweep-fixedEc.params.html" rel="noopener noreferrer">sweep-fixedEc.params</a></li>
+</ul>
+<h3 id="postprocess">postProcess</h3>
+<ul>
+<li><a href="postProcess/VideoAxi.py.html" rel="noopener noreferrer">postProcess/VideoAxi.py</a></li>
+<li><a href="postProcess/getData-elastic-scalar2D.c.html" rel="noopener noreferrer">postProcess/getData-elastic-scalar2D.c</a></li>
+<li><a href="postProcess/getFacet2D.c.html" rel="noopener noreferrer">postProcess/getFacet2D.c</a></li>
+<li><a href="postProcess/render_one.py.html" rel="noopener noreferrer">postProcess/render_one.py</a></li>
+</ul>
+<h3 id="simulationcases">simulationCases</h3>
+<ul>
+<li><a href="simulationCases/dropImpactVE.c.html" rel="noopener noreferrer">simulationCases/dropImpactVE.c</a></li>
+</ul>
+<h3 id="src-local">src-local</h3>
+<ul>
+<li><a href="src-local/case-params.h.html" rel="noopener noreferrer">src-local/case-params.h</a></li>
+<li><a href="src-local/contact-fixed.h.html" rel="noopener noreferrer">src-local/contact-fixed.h</a></li>
+<li><a href="src-local/log-conform-viscoelastic-scalar-2D.h.html" rel="noopener noreferrer">src-local/log-conform-viscoelastic-scalar-2D.h</a></li>
+<li><a href="src-local/two-phaseVE.h.html" rel="noopener noreferrer">src-local/two-phaseVE.h</a></li>
+</ul>
+
             </div>
         </main>
 
